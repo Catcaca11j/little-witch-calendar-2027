@@ -10,16 +10,15 @@
   <meta property="og:image" content="assets/cover.jpg">
   <title>小女巫的日常 · 2027 四季日历</title>
   <link rel="icon" href="assets/cover.jpg" type="image/jpeg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script src="calendar.js" defer></script>
-  <script src="story.js" defer></script>
+  <script src="story.js?v=2" defer></script>
 </head>
 <body>
   <div class="book">
     <header class="masthead">
       <a class="brand" href="#cover" aria-label="小女巫的日常，返回封面"><span aria-hidden="true">✦</span> 小女巫的日常</a>
       <div class="header-actions">
-        <button class="text-button music-toggle" id="music-toggle" type="button" aria-label="背景音乐" aria-pressed="false" hidden>音乐 关</button>
         <button class="text-button" id="open-index" type="button" aria-haspopup="dialog">月份目录</button>
         <button class="text-button" id="share" type="button" hidden>分享</button>
       </div>
@@ -29,6 +28,7 @@
       <div class="spread-leaf cover" id="spread-leaf">
         <div class="story-art">
           <img class="scene-image" id="illustration" src="assets/cover.jpg" alt="戴紫色尖帽的小女巫和白猫、小狗坐在窗边">
+          <p class="scene-status" id="scene-status" role="status" hidden></p>
           <div class="scene-props" id="scene-props" aria-hidden="true"></div>
         </div>
         <div class="paper">
@@ -53,7 +53,6 @@
     </footer>
   </div>
 
-  <audio id="music" src="assets/forget-me-not.mp3" preload="none" loop title="Forget Me Not · Kistol · CC0"></audio>
   <dialog id="month-index" aria-labelledby="index-title">
     <div class="dialog-heading">
       <h2 id="index-title">2027 月份目录</h2>

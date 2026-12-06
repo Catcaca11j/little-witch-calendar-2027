@@ -77,30 +77,15 @@ const pages = [cover, ...entries.map((entry, index) => ({
 })), ending];
 
 const elements = Object.fromEntries([
-  'spread', 'spread-leaf', 'illustration', 'scene-props', 'page-turn', 'eyebrow', 'page-title', 'summary',
+  'spread', 'spread-leaf', 'illustration', 'scene-status', 'scene-props', 'page-turn', 'eyebrow', 'page-title', 'summary',
   'cover-note', 'calendar', 'tap-hint', 'page-label', 'progress', 'open-index', 'month-index', 'month-links', 'close-index',
   'share', 'share-dialog', 'share-link', 'copy-link', 'copy-status', 'close-share',
-  'music', 'music-toggle',
 ].map(id => [id, document.getElementById(id)]));
 
 const nextIllustration = new Image();
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let current = -1;
 let pageAnimations = [];
-let startMusicOnFlip = true;
-
-function updateMusicControl() {
-  const music = elements.music;
-  const toggle = elements['music-toggle'];
-  toggle.disabled = Boolean(music.error);
-  toggle.setAttribute('aria-pressed', String(!music.paused));
-  toggle.textContent = music.paused ? '音乐 关' : '音乐 开';
-  toggle.title = music.error ? '背景音乐无法播放' : '';
-}
-
-function playMusic() {
-  elements.music.play().catch(updateMusicControl);
-}
 
 function cancelPageTurn() {
   for (const animation of pageAnimations) animation.cancel();
@@ -194,6 +179,35 @@ function illustrationPath(page) {
   return page === cover ? 'assets/cover.jpg' : `assets/${page.hash}.webp`;
 }
 
+function renderIllustration(page) {
+  const source = illustrationPath(page);
+  const previous = elements.illustration;
+  if (previous.getAttribute('src') !== source) {
+    const image = new Image();
+    image.id = previous.id;
+    image.className = previous.className;
+    image.src = source;
+    previous.replaceWith(image);
+    elements.illustration = image;
+  }
+
+  const image = elements.illustration;
+  const status = elements['scene-status'];
+  image.alt = page.alt;
+
+  function updateStatus() {
+    if (image !== elements.illustration) return;
+    const ready = image.complete && image.naturalWidth > 0;
+    image.hidden = !ready;
+    status.hidden = ready;
+    status.textContent = ready ? '' : image.complete ? '插画暂时无法加载' : '插画加载中';
+  }
+
+  image.addEventListener('load', updateStatus, { once: true });
+  image.addEventListener('error', updateStatus, { once: true });
+  updateStatus();
+}
+
 function calendarFor(month) {
   const firstDay = (new Date(year, month - 1, 1).getDay() + 6) % 7;
   const days = new Date(year, month, 0).getDate();
@@ -267,7 +281,6 @@ function show(index) {
   const outgoing = previous !== -1 && !reducedMotion.matches && leaf.animate ? leaf.cloneNode(true) : null;
   current = index;
   const following = pages[index + 1] ?? cover;
-  const asset = illustrationPath(page);
   const turn = elements['page-turn'];
   const title = elements['page-title'];
 
@@ -281,8 +294,7 @@ function show(index) {
   elements['cover-note'].hidden = !page.note;
   elements.calendar.hidden = !page.month;
   elements.calendar.replaceChildren(...(page.month ? [calendarFor(page.month)] : []));
-  if (elements.illustration.getAttribute('src') !== asset) elements.illustration.src = asset;
-  elements.illustration.alt = page.alt;
+  renderIllustration(page);
   renderSceneProps(page.props);
   nextIllustration.src = illustrationPath(following);
   turn.hidden = false;
@@ -312,10 +324,6 @@ function show(index) {
 function goTo(index) {
   const page = pages[index];
   if (!page) return;
-  if (startMusicOnFlip && index !== current) {
-    startMusicOnFlip = false;
-    playMusic();
-  }
   window.location.hash = page.hash;
   show(index);
 }
@@ -340,13 +348,6 @@ for (const [index, page] of pages.entries()) {
 elements['page-turn'].addEventListener('click', () => {
   goTo((current + 1) % pages.length);
 });
-elements['music-toggle'].hidden = false;
-elements['music-toggle'].addEventListener('click', () => {
-  startMusicOnFlip = false;
-  if (elements.music.paused) playMusic();
-  else elements.music.pause();
-});
-for (const event of ['play', 'pause', 'error']) elements.music.addEventListener(event, updateMusicControl);
 elements['open-index'].addEventListener('click', () => {
   elements['open-index'].focus();
   elements['month-index'].showModal();

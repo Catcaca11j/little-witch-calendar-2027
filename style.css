@@ -48,9 +48,6 @@ a { color: inherit; }
   white-space: nowrap;
 }
 .text-button:active { background: #fff3e91e; }
-.music-toggle { color: #f4d0a4; }
-.music-toggle[aria-pressed="true"] { border-color: #f4d0a462; }
-.music-toggle:disabled { color: #d4bfd1; cursor: default; }
 .spread {
   position: relative;
   overflow: hidden;
@@ -91,6 +88,17 @@ a { color: inherit; }
 .story-art { position: relative; isolation: isolate; min-height: 0; overflow: hidden; background: #432e46; }
 .scene-image { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; }
 .cover .scene-image, .ending .scene-image { object-position: center 57%; }
+.scene-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 16px;
+  color: #fff5e9;
+  text-align: center;
+  font-size: .9rem;
+}
 .scene-props { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .scene-prop { display: block; position: absolute; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 3px 6px #24182a6b); }
 .scene-prop--main { width: clamp(60px, 17%, 104px); right: clamp(12px, 4%, 24px); bottom: clamp(12px, 4%, 23px); }
