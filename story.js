@@ -82,7 +82,9 @@ const elements = Object.fromEntries([
   'share', 'share-dialog', 'share-link', 'copy-link', 'copy-status', 'close-share',
 ].map(id => [id, document.getElementById(id)]));
 
+const artVersion = '?v=3';
 const nextIllustration = new Image();
+nextIllustration.fetchPriority = 'low';
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let current = -1;
 let pageAnimations = [];
@@ -130,7 +132,8 @@ function renderSceneProps(props) {
   const images = props.map((prop, index) => {
     const image = document.createElement('img');
     image.className = `scene-prop scene-prop--${index === 0 ? 'main' : 'accent'}`;
-    image.src = `assets/props/${prop}.webp`;
+    image.fetchPriority = 'low';
+    image.src = `assets/props/${prop}.webp${artVersion}`;
     image.alt = '';
     return image;
   });
@@ -176,7 +179,8 @@ function animateScene(delay) {
 }
 
 function illustrationPath(page) {
-  return page === cover ? 'assets/cover.jpg' : `assets/${page.hash}.webp`;
+  const file = page === cover ? 'cover.jpg' : `${page.hash}.webp`;
+  return `assets/${file}${artVersion}`;
 }
 
 function renderIllustration(page) {
@@ -186,6 +190,7 @@ function renderIllustration(page) {
     const image = new Image();
     image.id = previous.id;
     image.className = previous.className;
+    image.fetchPriority = 'high';
     image.src = source;
     previous.replaceWith(image);
     elements.illustration = image;
