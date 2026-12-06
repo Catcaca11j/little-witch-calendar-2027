@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d1429">
+  <meta name="description" content="小女巫的 2027 故事日历。用穿搭治愈情绪，用日常温暖人心。">
+  <meta property="og:title" content="小女巫的日常 · 2027 四季日历">
+  <meta property="og:description" content="陪小女巫翻过十二个月，把日子穿成喜欢的样子。">
+  <meta property="og:image" content="assets/cover.jpg">
+  <title>小女巫的日常 · 2027 四季日历</title>
+  <link rel="icon" href="assets/cover.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="style.css">
+  <script src="calendar.js" defer></script>
+  <script src="story.js" defer></script>
+</head>
+<body>
+  <div class="book">
+    <header class="masthead">
+      <a class="brand" href="#cover" aria-label="小女巫的日常，返回封面"><span aria-hidden="true">✦</span> 小女巫的日常</a>
+      <div class="header-actions">
+        <button class="text-button music-toggle" id="music-toggle" type="button" aria-label="背景音乐" aria-pressed="false" hidden>音乐 关</button>
+        <button class="text-button" id="open-index" type="button" aria-haspopup="dialog">月份目录</button>
+        <button class="text-button" id="share" type="button" hidden>分享</button>
+      </div>
+    </header>
+
+    <main class="spread" id="spread" aria-labelledby="page-title">
+      <div class="spread-leaf cover" id="spread-leaf">
+        <div class="story-art">
+          <img class="scene-image" id="illustration" src="assets/cover.jpg" alt="戴紫色尖帽的小女巫和白猫、小狗坐在窗边">
+          <div class="scene-props" id="scene-props" aria-hidden="true"></div>
+        </div>
+        <div class="paper">
+          <div>
+            <p class="eyebrow" id="eyebrow">2027 · 四季日历</p>
+            <h1 id="page-title" tabindex="-1">把日子穿成<br>喜欢的样子</h1>
+            <p class="summary" id="summary">用穿搭治愈情绪，用日常温暖人心。</p>
+            <p class="cover-note" id="cover-note">新日历还是空的。小女巫和猫狗约好，每个月留下一件想记住的小事，等冬天回来，再从头翻一遍。</p>
+          </div>
+          <div class="calendar" id="calendar" hidden></div>
+        </div>
+      </div>
+      <button class="page-turn" id="page-turn" type="button" aria-label="翻到一月" hidden></button>
+    </main>
+
+    <footer class="book-footer">
+      <div class="reading-progress">
+        <p class="tap-hint" id="tap-hint" hidden>轻点画面翻页</p>
+        <p id="page-label" aria-live="polite">封面 · 1 / 14</p>
+        <progress id="progress" value="1" max="14" aria-label="故事阅读进度"></progress>
+      </div>
+    </footer>
+  </div>
+
+  <audio id="music" src="assets/forget-me-not.mp3" preload="none" loop title="Forget Me Not · Kistol · CC0"></audio>
+  <dialog id="month-index" aria-labelledby="index-title">
+    <div class="dialog-heading">
+      <h2 id="index-title">2027 月份目录</h2>
+      <button class="text-button dialog-close" id="close-index" type="button">关闭</button>
+    </div>
+    <div id="month-links" class="month-links"></div>
+  </dialog>
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <div class="dialog-heading">
+      <h2 id="share-title">分享日历</h2>
+      <button class="text-button dialog-close" id="close-share" type="button">关闭</button>
+    </div>
+    <label for="share-link">复制链接发给朋友</label>
+    <input id="share-link" type="url" readonly>
+    <button id="copy-link" class="primary-button" type="button">复制链接</button>
+    <p id="copy-status" role="status"></p>
+  </dialog>
+  <noscript><p class="no-script">开启 JavaScript 后可以翻页查看 2027 年日历。</p></noscript>
+</body>
+</html>
