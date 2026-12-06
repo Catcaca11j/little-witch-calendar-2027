@@ -58,7 +58,7 @@ const cover = {
   title: ['把日子穿成', '喜欢的样子'],
   story: '用穿搭治愈情绪，用日常温暖人心。',
   note: '新日历还是空的。小女巫和猫狗约好，每个月留下一件想记住的小事，等冬天回来，再从头翻一遍。',
-  alt: '戴紫色尖帽的小女巫和白猫、小狗坐在窗边',
+  alt: '戴紫色尖帽的小女巫和白猫、小狗在红灯笼下迎新年',
   props: ['hat', 'paw'],
 };
 const ending = {
@@ -179,8 +179,7 @@ function animateScene(delay) {
 }
 
 function illustrationPath(page) {
-  const file = page === cover ? 'cover.jpg' : `${page.hash}.webp`;
-  return `assets/${file}${artVersion}`;
+  return page === cover ? 'assets/cover.jpg?v=4' : `assets/${page.hash}.webp${artVersion}`;
 }
 
 function renderIllustration(page) {
